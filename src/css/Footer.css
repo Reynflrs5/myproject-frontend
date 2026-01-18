@@ -1,0 +1,10 @@
+.footer {
+  text-align: center;       /* center the text */
+  font-size: 0.9rem;        /* optional size */
+  color: #0B092B;           /* default dark text for light mode */
+  transition: color 0.3s ease;
+}
+
+.footer.dark {
+  color: white;             /* white text for dark mode */
+}

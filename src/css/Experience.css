@@ -1,0 +1,203 @@
+.timeline {
+  position: relative;
+  margin-top: 20px;
+  margin-left: 30px; /* space for the vertical line and dots */
+  transition: margin 0.3s ease;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2px;
+  height: 100%;
+  background: #0B092B;
+  transition: all 0.3s ease;
+}
+
+/* Timeline item */
+.item {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 30px;
+  padding-left: 40px; /* space for dot */
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+/* Dot position */
+.dot,
+.milestone-dot {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+
+/* Normal dot */
+.dot {
+  width: 14px;
+  height: 14px;
+  background: white;
+  border: 2px solid #0B092B;
+}
+
+/* Milestone dot */
+.milestone-dot {
+  width: 18px;
+  height: 18px;
+  border-width: 3px;
+  background: #0B092B;
+}
+
+/* Hover effect: item glow + dot glow */
+.item:hover {
+  background: rgba(37, 99, 235, 0.05);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+  transform: translateX(5px);
+}
+
+.item:hover .dot,
+.item:hover .milestone-dot {
+  background: #4a90e2;
+  border-color: #4a90e2;
+  box-shadow: 0 0 10px #4a90e2;
+}
+
+/* Content container */
+.item div:first-child {
+  flex: 1;
+}
+
+/* Text styles */
+.item h4 {
+  margin: 0;
+  color: #0B092B;
+  font-weight: 600;
+}
+
+.item p {
+  margin: 2px 0;
+  color: #0B092B;
+}
+
+/* Year on right */
+.item small {
+  color: #0B092B;
+  font-weight: 500;
+  white-space: nowrap;
+  position: relative;
+  top: -5px;
+  transition: all 0.3s ease;
+}
+
+/* ------------------ RESPONSIVE MEDIA QUERIES ------------------ */
+@media screen and (max-width: 992px) {
+  .timeline {
+    margin-left: 20px;
+  }
+
+  .item {
+    padding-left: 35px;
+    gap: 12px;
+  }
+
+  .dot {
+    width: 12px;
+    height: 12px;
+  }
+
+  .milestone-dot {
+    width: 16px;
+    height: 16px;
+    border-width: 2px;
+  }
+
+  .item h4 {
+    font-size: 1.3rem;
+  }
+
+  .item p {
+    font-size: 1rem;
+  }
+
+  .item small {
+    font-size: 0.95rem;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .timeline {
+    margin-left: 15px;
+  }
+
+  .item {
+    flex-direction: column;
+    align-items: flex-start;
+    padding-left: 30px;
+    gap: 8px;
+  }
+
+  .dot {
+    width: 10px;
+    height: 10px;
+  }
+
+  .milestone-dot {
+    width: 14px;
+    height: 14px;
+  }
+
+  .item h4 {
+    font-size: 1.2rem;
+  }
+
+  .item p {
+    font-size: 0.95rem;
+  }
+
+  .item small {
+    font-size: 0.9rem;
+    position: static;
+    margin-top: 4px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .timeline {
+    margin-left: 10px;
+  }
+
+  .item {
+    padding-left: 25px;
+    gap: 6px;
+  }
+
+  .dot {
+    width: 8px;
+    height: 8px;
+  }
+
+  .milestone-dot {
+    width: 12px;
+    height: 12px;
+  }
+
+  .item h4 {
+    font-size: 1.1rem;
+  }
+
+  .item p {
+    font-size: 0.9rem;
+  }
+
+  .item small {
+    font-size: 0.85rem;
+  }
+}

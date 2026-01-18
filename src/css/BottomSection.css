@@ -1,0 +1,249 @@
+/* -------------------------
+   CONTAINER GRID
+-------------------------- */
+.bottom-grid-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  padding: 20px;
+  transition: all 0.3s ease;
+  background-color: #ffffff;
+}
+
+/* -------------------------
+   CARDS (OUTER BOX)
+-------------------------- */
+.bottom-card {
+  background-color: #ffffff;
+  color: #0b092b;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease, transform 0.2s, box-shadow 0.2s;
+}
+
+.bottom-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+/* Card Titles */
+.bottom-card h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.3rem;
+  margin-bottom: 15px;
+  color: #333333;
+}
+
+/* -------------------------
+   TITLE ICONS (Goals, Social Links, Contact)
+-------------------------- */
+.icon {
+  color: #0b092b; /* dark icons in light mode */
+  font-size: 1.4rem;
+  margin-right: 8px;
+}
+
+/* -------------------------
+   INNER CARDS (SOCIAL & CONTACT & GOALS)
+-------------------------- */
+.mini-card,
+.contact-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 15px;
+  border-radius: 10px;
+  background-color: #0b092b; /* dark bg for white icons in light mode */
+  margin-bottom: 10px;
+  transition: background-color 0.3s, transform 0.2s, color 0.3s;
+  text-decoration: none;
+  color: #ffffff; /* white text in light mode */
+  cursor: pointer;
+  outline: none; /* remove focus outline */
+}
+
+/* Hover for clickable cards */
+.mini-card.social-item:hover,
+.contact-card:hover:not(.email-card) {
+  background-color: #222;
+  transform: translateY(-2px);
+}
+
+/* -------------------------
+   SOCIAL & CONTACT ICONS (INSIDE CARDS)
+-------------------------- */
+.social-icon,
+.contact-icon {
+  color: #ffffff; /* white icons in light mode */
+  font-size: 1.4rem;
+  margin-right: 8px;
+  transition: transform 0.2s, color 0.3s;
+}
+
+/* Icon zoom on hover */
+.mini-card.social-item:hover .social-icon,
+.contact-card:hover .contact-icon {
+  transform: scale(1.2);
+}
+
+/* Highlighted contact */
+.highlight {
+  background-color: #0b092b;
+}
+
+/* -------------------------
+   EMAIL CARD FIX
+-------------------------- */
+.email-card {
+  cursor: default;  /* not clickable */
+  outline: none;
+}
+
+.email-card:focus,
+.email-card:active {
+  outline: none;
+  box-shadow: none;
+}
+
+/* Remove hover for email */
+.email-card:hover {
+  transform: none;
+  background-color: #0b092b;
+  color: #ffffff; /* keep text consistent */
+}
+
+/* -------------------------
+   DARK MODE
+-------------------------- */
+body.dark-mode .bottom-grid-container {
+  background-color: #1a1725; /* outer background dark */
+}
+
+body.dark-mode .bottom-card {
+  background-color: #1a1725;
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+}
+
+/* Title icons remain white in dark mode */
+body.dark-mode .icon {
+  color: #ffffff;
+}
+
+/* Inner cards in dark mode (clickable) */
+body.dark-mode .mini-card,
+body.dark-mode .contact-card:not(.email-card) {
+  background-color: #f5f5f5; /* light background */
+  color: #0b092b !important; /* dark text */
+}
+
+body.dark-mode .social-icon,
+body.dark-mode .contact-icon {
+  color: #0b092b; /* dark icons */
+}
+
+/* Email card in dark mode stays same as other inner cards but text dark */
+body.dark-mode .email-card {
+  background-color: #f5f5f5;
+  color: #0b092b !important;
+}
+
+/* Hover effect for inner cards in dark mode */
+body.dark-mode .mini-card.social-item:hover,
+body.dark-mode .contact-card:hover:not(.email-card) {
+  background-color: #e0e0e0; /* slightly darker on hover */
+  transform: translateY(-2px);
+}
+
+/* -------------------------
+   RESPONSIVE MEDIA QUERIES
+-------------------------- */
+@media screen and (max-width: 992px) {
+  .bottom-grid-container {
+    gap: 16px;
+    padding: 16px;
+  }
+
+  .bottom-card {
+    padding: 16px;
+  }
+
+  .bottom-card h3 {
+    font-size: 1.2rem;
+    gap: 8px;
+  }
+
+  .mini-card,
+  .contact-card {
+    padding: 10px 12px;
+    gap: 10px;
+  }
+
+  .icon,
+  .social-icon,
+  .contact-icon {
+    font-size: 1.2rem;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .bottom-grid-container {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .bottom-card {
+    padding: 14px;
+  }
+
+  .bottom-card h3 {
+    font-size: 1.1rem;
+    gap: 6px;
+  }
+
+  .mini-card,
+  .contact-card {
+    padding: 8px 10px;
+    gap: 8px;
+  }
+
+  .icon,
+  .social-icon,
+  .contact-icon {
+    font-size: 1rem;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .bottom-grid-container {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .bottom-card {
+    padding: 12px;
+  }
+
+  .bottom-card h3 {
+    font-size: 1rem;
+    gap: 4px;
+  }
+
+  .mini-card,
+  .contact-card {
+    padding: 6px 8px;
+    gap: 6px;
+    font-size: 0.9rem;
+  }
+
+  .icon,
+  .social-icon,
+  .contact-icon {
+    font-size: 0.9rem;
+  }
+}

@@ -1,0 +1,46 @@
+.card {
+  background-color: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  margin: 20px 0;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.6rem;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+/* Gallery container */
+.gallery {
+  display: flex;
+  gap: 30px; /* even spacing between images */
+  overflow: hidden; /* hide scroll */
+  white-space: nowrap;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE 10+ */
+}
+
+.gallery::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}
+
+/* Images in gallery */
+.gallery-img {
+  width: 250px;
+  height: 250px;
+  object-fit: contain;
+  border-radius: 12px;
+  transition: transform 0.3s, filter 0.5s; /* smooth transform + filter */
+  filter: grayscale(100%); /* black & white */
+  cursor: pointer;
+}
+
+.gallery-img:hover {
+  transform: scale(1.05);
+  filter: grayscale(0%); /* full color on hover */
+}

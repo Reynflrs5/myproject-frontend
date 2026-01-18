@@ -1,0 +1,253 @@
+/* ================================
+   MAIN CONTAINER
+================================ */
+.container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 40px 20px;
+}
+
+/* ================================
+   GRID LAYOUT (2 columns)
+   Used for:
+   - About + Experience
+   - Projects + Certification
+================================ */
+.grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 24px;
+  margin-top: 30px;
+  margin-bottom: 30px; /* space before next section */
+}
+
+/* ================================
+   LEFT COLUMN
+   About + Tech Stack (stacked)
+================================ */
+.left {
+  display: flex;
+  flex-direction: column;
+  gap: 16px; /* controls spacing between About & Tech Stack */
+}
+
+/* ================================
+   RIGHT COLUMN
+   Experience
+================================ */
+.right {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ================================
+   CARD BASE STYLE
+   All white containers
+================================ */
+.card {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  margin-bottom: 20px; /* global spacing between cards */
+}
+
+/* ================================
+   SECTION TITLE
+   Icon + Text
+================================ */
+.section-title {
+  font-weight: 600;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ================================
+   HEADER
+================================ */
+.header-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.avatar {
+  width: 90px;
+  height: 90px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.subtitle {
+  color: #555;
+  margin-top: 4px;
+}
+
+.actions {
+  margin-top: 12px;
+  display: flex;
+  gap: 10px;
+}
+
+/* ================================
+   BUTTONS
+================================ */
+button {
+  background: #0f172a;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+button.outline {
+  background: white;
+  color: #0f172a;
+  border: 1px solid #ddd;
+}
+
+.dark-btn {
+  background: #0f172a;
+}
+
+/* ================================
+   TECH STACK TAGS
+================================ */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 16px;
+}
+
+.tag {
+  background: #0f172a;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+/* ================================
+   EXPERIENCE TIMELINE
+================================ */
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 20px;
+  position: relative;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 0;
+  width: 2px;
+  height: 100%;
+  background: #ddd;
+}
+
+.item {
+  display: flex;
+  gap: 16px;
+  position: relative;
+}
+
+.dot {
+  width: 14px;
+  height: 14px;
+  background: white;
+  border: 2px solid #0f172a;
+  border-radius: 50%;
+  margin-top: 6px;
+}
+
+/* ================================
+   RECENT PROJECTS
+================================ */
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.project-card {
+  background: #0f172a;
+  color: white;
+  padding: 16px;
+  border-radius: 10px;
+}
+
+/* ================================
+   CERTIFICATION
+================================ */
+.cert-card {
+  background: #0f172a;
+  color: white;
+  padding: 18px;
+  border-radius: 10px;
+}
+
+/* ================================
+   BOTTOM SECTION
+   Goal | Social | Contact
+================================ */
+.bottom-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 30px;
+  margin-bottom: 30px; /* separates from Gallery */
+}
+
+.mini-card {
+  background: #0f172a;
+  color: white;
+  padding: 14px;
+  border-radius: 10px;
+  margin-top: 10px;
+}
+
+.contact-card {
+  background: #0f172a;
+  color: white;
+  padding: 14px;
+  border-radius: 10px;
+  margin-top: 10px;
+}
+
+.contact-card.highlight {
+  outline: 2px solid #2563eb;
+}
+
+/* ================================
+   GALLERY
+================================ */
+.gallery {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  margin-top: 16px; /* space from section title */
+}
+
+.gallery-box {
+  width: 120px;
+  height: 120px;
+  background: #ddd;
+  border-radius: 10px;
+}
+
+/* ================================
+   FOOTER
+================================ */
+.footer {
+  text-align: center;
+  padding: 30px;
+  font-size: 14px;
+  color: #444;
+}
